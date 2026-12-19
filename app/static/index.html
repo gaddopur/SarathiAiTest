@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book AI Chat Agent</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Book AI Agent</h1>
+        <p class="subtitle">Local RAG over your PDF library</p>
+      </div>
+
+      <div id="status-card" class="status-card">
+        <div class="status-row">
+          <span class="dot" id="llm-dot"></span>
+          <span id="llm-status-text">Checking status...</span>
+        </div>
+        <div class="status-meta" id="backend-meta"></div>
+      </div>
+
+      <div class="book-actions">
+        <label class="btn btn-primary upload-label">
+          + Upload PDF
+          <input id="pdf-upload-input" type="file" accept=".pdf,application/pdf" hidden />
+        </label>
+        <button id="reindex-btn" class="btn btn-secondary" type="button">
+          Re-index
+        </button>
+      </div>
+
+      <div class="filter-section">
+        <label for="book-filter">Search Scope</label>
+        <select id="book-filter">
+          <option value="">All Indexed Books</option>
+        </select>
+      </div>
+
+      <div class="books-header">
+        <span>Books in <code>resources/books/</code></span>
+        <span id="books-count-badge" class="badge">0</span>
+      </div>
+      <ul id="books-list" class="books-list"></ul>
+    </aside>
+
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div>
+          <h2>Ask Questions From Your Books</h2>
+          <p id="active-scope-label">Searching across all indexed books</p>
+        </div>
+        <div class="header-actions">
+          <a href="/docs" target="_blank" class="btn btn-ghost">API Docs</a>
+          <button id="clear-chat-btn" class="btn btn-ghost" type="button">Clear Chat</button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages">
+        <div class="welcome-card">
+          <h3>Ready to explore your books</h3>
+          <p>
+            Drop PDF files into <code>resources/books/</code> and click <strong>Re-index</strong>,
+            or upload PDFs using the sidebar. Then ask any question below.
+          </p>
+        </div>
+      </section>
+
+      <form id="chat-form" class="chat-input-bar">
+        <textarea
+          id="question-input"
+          rows="2"
+          placeholder="Ask a question about your books... (Enter to send, Shift+Enter for newline)"
+          required
+        ></textarea>
+        <button id="send-btn" class="btn btn-primary" type="submit">Ask</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
